@@ -74,7 +74,7 @@ Do not ask the user for a password; MartLLM has none. Link a key with one browse
    The answer has `link_code`, `device_code` (secret — keep it to yourself), `verification_url`,
    `expires_in` (seconds) and `interval` (seconds).
 2. Tell the user, in plain words: "Open <verification_url>, sign in (Google, or an emailed 6-digit code — it
-   creates the account if they have none), check the code says <link_code>, and press Approve."
+   creates the account if they have none), check the code says <link_code>, and press Connect."
 3. Every `interval` seconds: `POST https://api.martllm.com/api/v1/cli/link/poll` with `{"device_code": "<device_code>"}`.
    Wait in the FOREGROUND (one blocking loop, up to `expires_in`), not as a background job, so you carry on
    the moment they approve.
@@ -352,9 +352,10 @@ HTTP, the same key). Claude Code:
 key). Tools: list_models, get_model, quote, generate_image, edit_image, start_video, start_videos (up to 20 videos in
 one call: several prompts, first frames or takes), image_to_video (makes the picture, then the video from it), start_music, get_job,
 wait_job (waits up to 50 s per call; job_ids waits for several at once; a running job says how long it has run and usually
-takes: keep waiting, never start it again), list_library, list_kits, balance, the Ads Studio tools and the Facebook ads tools below. Guide: https://martllm.com/docs/mcp
+takes: keep waiting, never start it again), make_speech (a voice-over, answers a link), upload_link (a link that takes one file
+from the user's computer with no key: `curl -sS -T <file> '<upload_url>'`, answers a file id), list_library, list_kits, balance, the Ads Studio tools and the Facebook ads tools below. Guide: https://martllm.com/docs/mcp
 To save a picture as a file, leave `return_image` off: the answer then has `data[].url`. Don't pay twice for a link: if an
-answer made with `return_image: true` came back without a url, the file cannot be downloaded yet; ask the user before making it again.
+answer made with `return_image: true` came back without a url, ask the user before making it again.
 
 **Facebook ads** — put pictures and videos made here into the user's own Facebook ad accounts (their Facebook login, connected
 once with Facebook's own dialog). `GET https://api.martllm.com/v1/meta-ads` (MCP `meta_ads_connect`): not connected → give the user `connect_url` to

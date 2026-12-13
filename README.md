@@ -23,9 +23,9 @@ model costs before you spend.
 
 | Part | What it does |
 | --- | --- |
-| MCP server `martllm` (`https://api.martllm.com/mcp/connect`) | With your saved key or sign-in: make and edit pictures, start videos (one or up to 20 at once) and music, wait for a job, see your library, brand kits and balance. Tools that spend say so in their description and are marked as not read-only, so by default Codex asks you before it runs one. |
+| MCP server `martllm` (`https://api.martllm.com/mcp/connect`) | With your saved key or sign-in: make and edit pictures (also ones on your computer), start videos (one or up to 20 at once) and music, make voice-overs, wait for a job, see your library, brand kits and balance. Tools that spend say so in their description and are marked as not read-only, so by default Codex asks you before it runs one. |
 | MCP server `martllm-prices` (`https://api.martllm.com/mcp/public`) | No account: list models with their prices, read one model's options, and price an image, video, music or speech request without making anything. |
-| Skill `martllm` | Teaches Codex how to pick a model, price a request first, make it, wait for it and save the file in your project; also voice-overs and 3D models through the MartLLM API, and adding MartLLM to your own app when you ask for that. The same guide as https://martllm.com/SKILL.md. |
+| Skill `martllm` | Teaches Codex how to pick a model, price a request first, make it, wait for it and save the file in your project; also 3D models through the MartLLM API, and adding MartLLM to your own app when you ask for that. The same guide as https://martllm.com/SKILL.md. |
 
 Ask in plain words, for example:
 
@@ -37,24 +37,15 @@ Every tool: https://martllm.com/docs/mcp. Setup guide: https://martllm.com/docs/
 
 ## Good to know
 
-- **Pictures on your computer.** The `edit_image` and `image_to_video` tools take a web link, not a
-  file path. For a file in your project, Codex sends it through the MartLLM API with your key
-  (`MARTLLM_API_KEY`) instead; the skill shows it how.
+- **Pictures on your computer.** Codex sends a file from your project with the `upload_link` tool (no
+  key needed, works with the sign-in too), then edits it or makes a video from it.
 - **No browser on this machine** (a server or container): `codex mcp login martllm --no-browser`
   prints the sign-in link. Open it anywhere, press **Allow**, then paste the address your browser
   ends on back into the terminal.
 - **Which account is used.** The sign-in, if you did one; otherwise the key saved in
-  `~/.uberllm/key`. To switch from the sign-in to the saved key, run `codex mcp logout martllm`.
-- **A key in `MARTLLM_API_KEY` only** (scripts, CI, no saved key file): put this in
-  `~/.codex/config.toml` (a key from https://martllm.com/dashboard/keys). It replaces the plugin's
-  `martllm` server.
-
-  ```toml
-  [mcp_servers.martllm]
-  url = "https://api.martllm.com/mcp/connect"
-  bearer_token_env_var = "MARTLLM_API_KEY"
-  ```
-
+  `~/.uberllm/key`; otherwise a key in `MARTLLM_API_KEY` (handy for scripts and CI: export it and
+  leave off the login part of the install line). To switch from the sign-in to a key, run
+  `codex mcp logout martllm`.
 - **`codex exec` (no one to press yes).** Codex refuses tools that spend when it cannot ask you. To
   let them run, allow them for this server, and give the sandbox network access so files can be
   downloaded:

@@ -1,10 +1,15 @@
 # Changelog
 
+## 1.1.1 (2026-12-13)
+
+- Skill synced with https://martllm.com/SKILL.md: lists `make_speech` (voice-over) and `upload_link`
+  (send a picture from the computer with no key), and the sign-in page's button is now "Connect".
+
 ## 1.1.0 (2026-12-13)
 
 - Uses the MartLLM key already saved on the computer (`~/.uberllm/key`, written by
   https://martllm.com/SKILL.md or `npx martllm init`): no sign-in needed. Without one, the browser
-  sign-in works as before.
+  sign-in works as before. A key exported as `MARTLLM_API_KEY` works the same way (sent as `X-Api-Key`).
 - Moved to Codex's own plugin format (`.codex-plugin/plugin.json`, `.mcp.json`), which allows that.
 - One-line install: `codex plugin marketplace add al-global-tech/martllm-codex-plugin && codex plugin add martllm@martllm && codex mcp login martllm`.
 
