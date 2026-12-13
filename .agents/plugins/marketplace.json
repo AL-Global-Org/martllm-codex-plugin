@@ -1,0 +1,20 @@
+{
+  "name": "martllm",
+  "interface": {
+    "displayName": "MartLLM"
+  },
+  "plugins": [
+    {
+      "name": "martllm",
+      "source": {
+        "source": "local",
+        "path": "./plugins/martllm"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Creativity"
+    }
+  ]
+}
