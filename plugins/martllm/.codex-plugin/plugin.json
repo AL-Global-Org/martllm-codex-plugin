@@ -1,6 +1,6 @@
 {
   "name": "martllm",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Make and edit pictures, start videos and music, and price any request with your MartLLM account from Codex. Includes a price catalog that needs no account, and the MartLLM skill.",
   "author": {
     "name": "MartLLM, Inc.",
@@ -8,7 +8,7 @@
     "url": "https://martllm.com"
   },
   "homepage": "https://martllm.com/docs/codex",
-  "repository": "https://github.com/al-global-tech/martllm-codex-plugin",
+  "repository": "https://github.com/AL-Global-Org/martllm-codex-plugin",
   "license": "MIT",
   "keywords": [
     "ai video",

@@ -1,7 +1,7 @@
 # MartLLM plugin for Codex
 
 ```sh
-codex plugin marketplace add al-global-tech/martllm-codex-plugin && codex plugin add martllm@martllm && codex mcp login martllm
+codex plugin marketplace add AL-Global-Org/martllm-codex-plugin && codex plugin add martllm@martllm && codex mcp login martllm
 ```
 
 Then ask Codex: "make a 5-second video of a cat surfing and save it here".
