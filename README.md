@@ -77,7 +77,7 @@ That page also shows what it spent and lets you set a monthly limit.
 
 ## Costs
 
-MartLLM is prepaid. Each request costs what its provider charged for it, and the price is shown
+MartLLM is prepaid. Each request costs the price of the offer that served it, and the price is shown
 before anything is made; requests that fail are not billed. Adding credit by card costs 5.5% + $0.50.
 Requests sent through MartLLM are served by third-party providers. Prices: https://martllm.com/pricing.
 
